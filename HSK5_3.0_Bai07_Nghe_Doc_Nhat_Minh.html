@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK 5 3.0 · Bài 7 · Tiếng Trung Nhật Minh</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#172632;background:#f2f5f5;line-height:1.55;--teal:#006457;--line:#d5e2df}
+*{box-sizing:border-box}body{margin:0}main,.bar-inner{width:min(960px,100% - 28px);margin:auto}
+header{background:#123a38;color:white;padding:30px 0 25px}h1{margin:4px 0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.2}header p{margin:8px 0 0}small{color:#4c625d}header small{color:#c5e5dd}.bar{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:2}.bar-inner,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar-inner{padding:10px 0;justify-content:space-between}
+button,select,input{font:inherit}button{border:1px solid var(--line);padding:8px 13px;border-radius:8px;background:white;color:#123a38;cursor:pointer;font-weight:650}button[aria-selected=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #267bb8;outline-offset:3px}
+.card,.group{background:white;border:1px solid var(--line);border-radius:14px;margin:16px 0;padding:clamp(13px,3vw,24px)}h2,h3,p{margin:0 0 10px}h2{margin-top:19px}h3[lang=zh-CN]{font-size:1.2rem}.cn,[lang=zh-CN]{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}.passage{font-size:1.1rem;white-space:pre-wrap;background:#f1f7f5;padding:14px;border-radius:8px;margin-bottom:12px}fieldset{border:0;padding:0;min-width:0;margin:12px 0 0}legend{width:100%;font-size:1.08rem;font-weight:650;margin-bottom:7px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.option{cursor:pointer;border:1px solid var(--line);padding:8px;border-radius:8px;display:flex;gap:8px;align-items:baseline}.option:has(:checked){background:#ddf3eb;border-color:#519586}.option.correct,select.correct{background:#d9f6e5;border-color:#3a9267}.option.wrong,select.wrong{background:#fbe3df;border-color:#a84946}.active{outline:3px solid #399d8a;scroll-margin-top:90px}input[type=text]{padding:7px 10px;border:1px solid #78938c;border-radius:8px;max-width:100%;width:280px}.answer{font-size:.92rem;color:#5d3128;margin:6px 0}.orderbox{display:flex;flex-wrap:wrap;gap:8px}.orderbox select{padding:6px}.player{border-left:5px solid var(--teal)}.result{background:#e4f4ed}.result:focus{outline:2px solid #519586}footer{padding:4px 0 26px;color:#405951}a{color:var(--teal)}[hidden]{display:none!important}
+@media(max-width:540px){.choices{grid-template-columns:1fr}.bar-inner{font-size:.9rem}.bar-inner button{padding:6px 10px}}
+@media print{header{background:white;color:black}.bar,.player,footer,#reset,.actions{display:none!important}section[hidden]{display:block!important}.group{break-inside:avoid;border:0;padding:0;margin:12px 0}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><main><small>TIẾNG TRUNG NHẬT MINH · ĐỀ THI THỬ</small><h1>HSK 5 3.0 · Bài 7</h1><p lang="zh-CN">成语故事两则</p><p>35 câu Nghe · 35 câu Đọc · Thang điểm 100</p></main></header>
+<div class="bar"><div class="bar-inner">
+<nav aria-label="Phần thi"><button id="show-listen" aria-selected="true" role="tab" aria-controls="listen">Nghe</button> <button id="show-read" aria-selected="false" role="tab" aria-controls="read">Đọc</button></nav>
+<div class="row"><strong id="progress">0 / 70</strong><span id="clock" aria-label="Thời gian đã làm">00:00</span><button class="primary" id="submit">Nộp bài</button></div>
+</div></div>
+<main>
+<div class="card"><label for="student">Họ và tên</label> <input id="student" type="text" autocomplete="name" placeholder="Nhập tên học viên"><p style="margin:9px 0 0"><small>Thời gian gợi ý: Nghe 25 phút, Đọc 35 phút. Đồng hồ chạy khi phát bài nghe hoặc chọn đáp án đầu tiên.</small></p></div>
+<div id="result" class="card result" tabindex="-1" hidden></div>
+<section id="listen" role="tabpanel" aria-labelledby="show-listen">
+<h2 lang="zh-CN">一、听力</h2>
+<div class="card player">
+<p>Phần nghe đọc mỗi đoạn và câu hỏi một lần bằng giọng tiếng Trung có sẵn trên thiết bị. Hãy thử giọng trước khi bắt đầu. Nếu thiếu giọng, hãy cài giọng tiếng Trung phổ thông (zh-CN) trong cài đặt của thiết bị rồi mở lại file.</p>
+<div class="row actions"><button id="test">Thử giọng</button><button id="play" class="primary">Phát bài nghe</button><button id="pause" disabled>Tạm dừng</button></div>
+<p id="audio-status" aria-live="polite" style="margin:8px 0 0">Bài nghe bắt đầu từ câu 1.</p>
+</div>
+<div id="listen-content"></div>
+</section>
+<section id="read" role="tabpanel" aria-labelledby="show-read" hidden>
+<h2 lang="zh-CN">二、阅读</h2><div id="read-content"></div>
+</section>
+<footer><button id="reset">Làm bài mới</button> <button id="print">In đề</button> <small>Đề luyện tập theo Bài 7 · Tiếng Trung Nhật Minh</small></footer>
+</main>
+<script>
+'use strict';
+const groups=[{"section": "listen", "title": "", "body": ["男：这面墙刚刷完吗？我能摸一下吗？", "女：最好别摸，虽然看起来干了，里面的油漆还没完全干。", "男：那我明天再来检查。", "女：行，明天下午应该就没问题了。"], "qs": [[1, "女的为什么不让男的摸墙？", ["墙上贴着通知", "油漆还没干透", "她正在修墙", "检查已经结束"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：群里有人说比赛取消了，我们还要去吗？", "男：别瞎猜了。刚才我给主办方打过电话，比赛只是换了场地，时间没变。", "女：那把新地址发给我吧。"], "qs": [[2, "关于比赛，可以确定什么？", ["换了比赛地点", "延迟了一小时", "参赛人数减少了", "已经取消"]]], "order": false}, {"section": "listen", "title": "", "body": ["男：听说你找了两位同事谈这件事，他们怎么说？", "女：我分别问了他们，一个说机器太旧，另一个觉得是操作方法不对。", "男：看来还得看看现场。"], "qs": [[3, "两位同事的看法怎么样？", ["对原因的判断不同", "都认为机器太旧", "都没去过现场", "都觉得没人操作"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：那根绳子怎么断了？我昨天还用过。", "男：刚才搬箱子时拉得太用力了。箱子没掉，好在有人及时扶住了。", "女：下次换一根更结实的吧。"], "qs": [[4, "刚才发生了什么？", ["箱子摔碎了", "一面墙倒了", "绳子被拉断了", "箱子里没有东西"]]], "order": false}, {"section": "listen", "title": "", "body": ["男：我第一次参加射箭比赛，一紧张就忘了摆好姿势。", "女：你先别管能得多少分。每次拿起箭，先站稳，再集中注意力。", "男：我明白了，我先把动作练好。"], "qs": [[5, "女的主要建议男的做什么？", ["立即退出比赛", "增加比赛次数", "换一张弓", "练好基本动作"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：我是不是把你带来的杯子打碎了？", "男：不要紧，那只杯子本来就裂了。先把碎片扫起来，小心别划伤手。", "女：好，我去拿扫把。"], "qs": [[6, "男的提醒女的注意什么？", ["不要弄伤手", "先道歉再打扫", "把杯子放回原处", "立刻买杯子"]]], "order": false}, {"section": "listen", "title": "", "body": ["男：这份调查只问了上午来的顾客，你觉得能直接写报告吗？", "女：恐怕太片面。晚上来的大多是下班的人，他们的需求可能不同。", "男：那我们今天晚上再调查一次。"], "qs": [[7, "两人接下来准备做什么？", ["停止调查", "补充调查对象", "删掉上午的数据", "采访其他店员"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：外面那响声来得太突然了，你听见了吗？", "男：听见了，是风把门口的金属牌吹倒了。别担心，已经有人把它扶起来了。", "女：那就好。"], "qs": [[8, "刚才的响声是怎么产生的？", ["有人关了窗", "有人在修机器", "有人打碎了杯子", "金属牌被风吹倒了"]]], "order": false}, {"section": "listen", "title": "", "body": ["男：王师傅很善于跟新来的员工打交道。", "女：是啊，别人讲三遍他们也未必懂，他常常举一个现场的例子，大家就明白了。", "男：我也想跟他学学这个办法。"], "qs": [[9, "王师傅常用什么办法？", ["让新员工自己猜", "举工作中的例子", "提高考核难度", "把工作交给老员工"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：这只小狗为什么一直摇尾巴？它是不是想吃东西？", "男：我刚给它喂过。你把球扔出去试试，它平时一看见球就这样。", "女：难怪它一直盯着我手里的球。"], "qs": [[10, "小狗现在可能想做什么？", ["找其他狗", "睡觉", "玩球", "喝水"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：你上次参观无障碍展览，说有个体验让你印象很深，是什么？", "男：工作人员让我们闭着眼睛摸几件模型。我摸到一个又硬又弯的部分，以为是牛角。", "女：最后摸出来了吗？", "男：没有。听了同行的人描述，才知道那是大象的牙。我只摸了模型的一小部分，他摸到了耳朵和身子。", "女：看来要把大家发现的线索放在一起。"], "qs": [[11, "男的为什么一开始猜错了？", ["同伴给了错误提示", "他只摸到一个局部", "模型上的牙掉了", "事先看错了说明"]], [12, "男的怎么知道正确答案的？", ["再一次摸牛角", "请工作人员重做模型", "打开手机查资料", "听了同伴的描述"]]], "order": false}, {"section": "listen", "title": "", "body": ["男：上周那块金属板裂开了，供应商说是运输时撞坏的。你怎么看？", "女：我还不能确定。它到货时没裂，搬到生产线上用了两天才出问题。我准备先查使用记录，再找同一批的其他板子做对照。", "男：要是别的板子也有这种情况呢？", "女：那还得回头检查生产过程。现在只凭供应商一句话，还不能下结论。"], "qs": [[13, "女的目前准备先检查什么？", ["工人名单", "采购合同", "使用记录", "运输路线"]], [14, "女的对原因持什么态度？", ["认为是操作失误", "已经确定是材料太硬", "还需要更多证据", "确定是运输问题"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：你连续三次来社区修这台旧机器，值得花这么多时间吗？", "男：对我来说，机器能不能修好是一回事，答应大家的事有没有尽力，是另一回事。昨天我终于在旧杂志里找到了零件图。", "女：图找到了，零件还买得到吗？", "男：买不到，我打算请金属加工店照图做一个。", "女：难怪大伙儿都说你做事用心。"], "qs": [[15, "男的昨天有什么收获？", ["修好了机器", "借到了工具", "找到了零件图", "买到了旧零件"]], [16, "男的下一步要做什么？", ["请人按图加工", "卖掉旧机器", "重新设计整台机器", "买一本新杂志"]]], "order": false}, {"section": "listen", "title": "", "body": ["男：导游说岩石像老虎，我看了半天，明明更像一只蹲着的猫。", "女：你过来，站在我这边看看。从我们刚才走的山道上，只能看见石头的背面。这里能看见前面，连头和腿的形状都很清楚。", "男：还真有点像。以后拍照前，我得多找几个角度。"], "qs": [[17, "女的建议男的怎么做？", ["找另一块石头", "等待天黑", "换个位置看", "用手摸石头"]], [18, "两人谈话主要说明什么？", ["角度影响对形状的判断", "拍照一定要用专业设备", "导游总比游客判断得准", "石头颜色随季节变化"]]], "order": false}, {"section": "listen", "title": "", "body": ["女：昨天小周射箭时看起来全神贯注，怎么还是没射中？", "男：教练说他太用力，放箭前手反而有点抖。今天他把注意力放在呼吸和站姿上，成绩就稳定多了。", "女：原来专心也要用对方法。"], "qs": [[19, "小周今天的成绩有什么变化？", ["依然很不稳定", "比昨天稳定", "没有参加训练", "超过了教练"]]], "order": false}, {"section": "listen", "title": "", "body": ["社区图书馆门口被人放了几包旧书。管理员开始以为是某一位读者送来的，后来查看登记记录才知道，附近三户人家分别送来了一包。书上没有写名字，但每包书里都附了一张便条，写明适合哪个年龄段的读者。图书馆便按年龄分区摆放这些书，孩子们周末就能来借。"], "qs": [[20, "旧书是谁送来的？", ["附近三户人家", "几名小学生", "图书馆管理员", "一位老师"]], [21, "管理员依据什么摆放这些书？", ["读者的姓名", "书的大小", "便条上的年龄提示", "送书的先后"]]], "order": false}, {"section": "listen", "title": "", "body": ["有家工厂收到顾客投诉，说同一批水杯连续碎了好几个。负责质量的小吴没有马上认定是杯子太薄，而是请顾客分别描述杯子破裂前的情况。结果这些杯子都刚用冷水洗过，就马上倒进了开水。小吴接着用同一批杯子做试验，确认温度突然改变才是问题的关键。因此，工厂修改了使用说明，并准备改进杯子的材料。"], "qs": [[22, "顾客反映了什么问题？", ["水杯连续破裂", "买不到同款杯子", "水杯太重", "包装上的名字有误"]], [23, "试验确认了什么？", ["杯子出厂前已经损坏", "杯子不能装冷水", "温度骤变导致破裂", "包装不够结实"]], [24, "工厂还打算做什么？", ["停用所有机器", "换掉负责质量的人", "改进水杯材料", "提高产品售价"]]], "order": false}, {"section": "listen", "title": "", "body": ["有个年轻人找了半年工作，连续几次面试都没有成功。他一开始觉得自己不适合这个行业。朋友建议他把几次面试的经过写下来，看看真正的问题在哪里。他发现面试时只说自己很努力，却没有举例说明做过什么。于是，他重新整理项目经历，准备了几个可以说明自己能力的例子。下一次面试时，他回答得更具体，最终得到了工作机会。"], "qs": [[25, "年轻人最初怎么想？", ["朋友故意瞎说", "面试官不懂行", "该马上创业", "自己不适合这个行业"]], [26, "朋友给了他什么建议？", ["记录面试经过", "只选择一家企业", "增加简历页数", "减少练习时间"]], [27, "年轻人如何改进自己的回答？", ["背诵招聘广告", "反复说自己很努力", "避免谈个人经历", "用具体经历说明能力"]]], "order": false}, {"section": "listen", "title": "", "body": ["村里原来用一根绳子把河两岸的木船固定住。一天夜里水突然涨了，绳子断开，船顺水漂走。有人说应该马上买更粗的绳子。老船工却先带大家查看原来的固定位置，发现拉绳子的木桩已经松动。大家随后换了结实的木桩，也重新选了一个水流较慢的位置。这样一来，即使再次涨水，固定船的压力也会小一些。"], "qs": [[28, "船为什么漂走了？", ["绳子断了", "船工把它划走了", "船太重了", "木船漏水了"]], [29, "老船工首先做了什么？", ["检查原先固定船的位置", "买了更粗的绳子", "请大家离开村子", "给木船刷油漆"]], [30, "为什么要换到水流较慢的位置？", ["方便看风景", "缩短两岸距离", "减轻固定船的压力", "那里可以买工具"]]], "order": false}, {"section": "listen", "title": "", "body": ["一位老师教孩子理解“盲人摸象”时，让五名学生分别观察同一张街景照片的五个角落。有人看见一辆自行车，有人只看见商店的招牌。大家起初都觉得自己看到的是照片的主题。老师让他们拼起五块图，孩子们才发现，照片真正表现的是一场社区义卖。老师希望他们以后听到两种不同的说法时，先想想两边各看到了什么。"], "qs": [[31, "学生观察了什么？", ["两张完整的广告", "同一照片的不同部分", "各自带来的物品", "不同街道的地图"]], [32, "拼图完成后，照片的主题是什么？", ["商店开业", "社区义卖", "交通安全", "自行车比赛"]], [33, "老师希望学生学会什么？", ["先相信最熟悉的人", "记住更多招牌", "参考不同方面的信息", "把意见不合的人分开"]]], "order": false}, {"section": "listen", "title": "", "body": ["古代有个石匠想把一块很硬的石头做成石狮。他最初连续敲了几下，工具都坏了，石头几乎没有变化。后来，他蹲下来仔细看石头的纹理，用较小的工具从边缘一点一点处理。几个月后，石狮终于完成了。别人称赞他力气大，他却说，要完成这样一件事，既要耐心，又要懂得根据材料调整方法。"], "qs": [[34, "石匠后来怎样处理石头？", ["靠增加人手猛敲", "把石头放进水里", "把石头换成金属", "观察纹理后从边缘入手"]], [35, "石匠认为成功需要什么？", ["耐心和合适的方法", "事先准备好完整的图纸", "更大的力气和更新的机器", "更硬的石头和更多的工人"]]], "order": false}, {"section": "fill", "title": "", "body": "博物馆准备举办一场成语展。策展人员先后走访了三所学校，听取了老师、学生和家长的意见。过去，他们只根据老师的建议来安排活动，难免有些（36）。这次，他们（37）请三组人体验同一场活动，并记录各组的反应。收集完这些资料，团队（38）开始设计新的展览。", "qs": [[36, "", ["突然", "片面", "平整", "坚硬"]], [37, "", ["仍旧", "分别", "只好", "连续"]], [38, "", ["才", "难道", "一直", "究竟"]]], "order": false}, {"section": "fill", "title": "", "body": "小梁发现办公室的门连续几天关不上。他本来觉得是门锁坏了，便请师傅来检查。师傅蹲下看了看，发现地板下面有一小块金属向上突起，正好挡住门。弄清原因后，小梁感叹道：“还没检查就急着下（39），差点白花钱！”师傅把突起的地方弄（40），门果然恢复正常。小梁把经过写在工作记录里，提醒同事遇到类似故障要先（41）问题出在哪里。", "qs": [[39, "", ["结论", "命令", "说明", "计划"]], [40, "", ["旧", "碎", "硬", "平"]], [41, "", ["模仿", "确定", "宣传", "放弃"]]], "order": false}, {"section": "fill", "title": "", "body": "小陶第一次参加陶艺比赛，刚开始一直盯着作品的表面，连手的位置变了都没有注意。老师提醒他先调整（42），两只手才能用力均匀。小陶照做，作品马上稳了不少。接下来一周，他每晚都（43）练习，记下每次失败的原因。比赛当天，身边有人把作品碰碎了，他虽然听见响声，却始终（44），直到完成自己的作品。他后来发现，所谓“尽力”还包括在训练中不断（45）更有效的办法。", "qs": [[42, "", ["成绩", "反应", "姿势", "材料"]], [43, "", ["拒绝", "胡说", "打听", "抽空"]], [44, "", ["无精打采", "互相抱怨", "全神贯注", "摇头叹气"]], [45, "", ["忘记", "打断", "取消", "寻找"]]], "order": false}, {"section": "order", "title": "", "body": ["直到保安把当天的监控调出来，店员才知道，小男孩只是把伞移开，好让坐轮椅的顾客通过。", "周六下午，一家书店门口的伞架上少了一把伞，店员以为是刚离开的小男孩拿走了。", "于是她赶到门口询问，却发现男孩手里拿的是一把蓝伞，而不见的那把是红色的。", "后来，那位顾客从书店另一侧的出口离开时，顺手把红伞放到了另一处伞架上。", "看完这段经过，店员找回了红伞，也明白了光凭一个人的进出时间不能下结论。"], "qs": [[46, "", []], [47, "", []], [48, "", []], [49, "", []], [50, "", []]], "order": true}, {"section": "order", "title": "", "body": ["听了这话，小孙便请师傅教他看木头的纹理，自己也开始给每次练习留下记录。", "小孙刚到木工店学徒时，想尽快做出一把椅子，没弄清木头的特点就开始动手。", "椅子交给顾客之后，小孙回头看那些记录，发现一次次认真改进比一开始的热情更有用。", "果然，没过多久，椅子的一条腿就裂了。师傅指着裂口，告诉他应该先了解材料，再选择加工方法。", "这样练了两个月，他终于独立完成了一把稳当的椅子，并请师傅亲自坐上去试了试。"], "qs": [[51, "", []], [52, "", []], [53, "", []], [54, "", []], [55, "", []]], "order": true}, {"section": "read", "title": "", "body": "一家公司的客服组发现，新版手机应用刚推出，网上就连续出现几条差评。有人主张立刻恢复旧版，理由是“大家都不满意”。组长林姐没有马上同意。她把问题分成三类：功能找不到、使用时出现错误，以及对颜色和布局的个人偏好。随后，她分别向不同年龄、不同使用习惯的用户发出邀请，请他们当面完成同一个操作。\n\n测试发现，多数人都能顺利完成任务，刚开始的差评主要来自经常使用旧版的一小部分用户。这些人并非反对新功能，而是没找到改了位置的入口。与此同时，之前没有留下评论的老年用户提出了另一个问题：有些文字太小，看起来很吃力。技术人员最后保留了新版的主要功能，在首次使用时增加了提示，也提供了放大文字的选项。\n\n两周后，相关投诉明显减少。林姐在总结会上说，网上评论值得重视，但谁在说、他们看到了哪一部分、谁还没说话，都影响我们判断整件事。", "qs": [[56, "最初，有人为什么建议恢复旧版？", ["看到了几条连续出现的差评", "调查表无人填写", "发现新版缺少一半功能", "收到技术人员的警告"]], [57, "林姐怎样检查问题？", ["暂停所有服务等待结果", "只请老年人说明原因", "让员工自己评分", "让不同用户完成相同操作"]], [58, "老年用户指出了什么问题？", ["颜色选择太少", "字太小", "应用总是退出", "无法下载旧版"]], [59, "文章主要强调什么？", ["熟练用户的意见最可靠", "新版功能越多越好", "应从不同来源收集信息再判断", "遇到差评应立刻恢复旧版"]]], "order": false}, {"section": "read", "title": "", "body": "有一年，学校请来一位民间艺人教学生刻石。小杰拿到工具就对着石头用力敲，以为动作越大，作品完成得越快。没多久，他不仅震得手发麻，还把石头的一角敲碎了。老师没有责备他，只让他先停下来摸摸石面，观察裂纹往哪里延伸。“有些地方看着一样硬，实际受力却不同。”老师说。\n\n小杰听完，重新画了设计图，决定绕开容易碎的地方。他每次只刻掉一点点，停下来对照原来的线条，再继续往下刻。这个过程比他想象的慢得多，身边几个同学已经完成了，他还在修边缘。不过，他不再盲目地比速度，而是每天记下今天发现了什么、明天该怎样改。最后，一只小鸟渐渐出现在石面上，原来磕掉的部分也被他巧妙地设计成了树枝。\n\n展览时，参观的人大多没发现作品曾经坏过。小杰说，自己从活动中学到的不只是刻石。尽力有时意味着放慢速度，让每一步都有依据。", "qs": [[60, "小杰一开始为什么用力敲石头？", ["石头比预计的软", "老师要求这样做", "想更快完成作品", "工具太小"]], [61, "老师建议小杰先做什么？", ["留意石面的裂纹", "向同学借设计图", "换一块石头", "停止参加活动"]], [62, "小杰怎样处理被敲碎的地方？", ["设计成树枝", "用新石头代替", "把裂口盖起来", "请老师把它粘好"]], [63, "文中“让每一步都有依据”是指什么？", ["根据观察决定下一步", "严格按照时间表比赛", "完全照搬其他人的做法", "每次都用最大的力气"]]], "order": false}, {"section": "read", "title": "", "body": "在一场关于古代故事的读书会上，有学生问：“李广第一次能把箭射进石头，后来反复试却不行。我们应该怎样理解这个差别？”同学们的回答各不相同。有人关注前后两次的心态，有人怀疑第一次射中的位置与后来并不一样，也有人提醒：“这是成语故事，作者最想讲的未必是石头能不能被箭射穿。”\n\n主持人没有急着选一个正确答案，而是让同学们把问题分开。第一个问题是：故事写了哪些事情？这要回到文字里找证据。第二个问题是：现实中，类似的结果可能受什么影响？这需要观察或试验。第三个问题是：故事为什么流传下来？这就要考虑作者借它表达的意思。分开讨论之后，原来互相反对的同学才发现，他们其实在回答不同的问题。\n\n最后，主持人请大家用一句话说说这个故事给自己的启发。一名学生写道：“真心投入会改变人做事的状态，但如果想知道一件具体的事为什么发生，还得寻找具体的证据。”", "qs": [[64, "同学们最初讨论的是哪个差别？", ["古人和今人使用的武器不同", "石块在不同季节的形状差别", "李广前后射箭的结果不同", "李广和其他士兵的年龄差别"]], [65, "主持人如何组织讨论？", ["让大家投票确定标准答案", "要求只讨论箭能不能射进石头", "请大家重新表演故事", "按问题的性质分别讨论"]], [66, "为什么同学们起初互相反对？", ["大家实际在回答不同的问题", "大家都不愿引用课文", "有人没有读过故事", "主持人一开始就公布了答案"]], [67, "最后一名学生的观点是什么？", ["投入程度可以解释任何结果", "认真做事就能保证成功", "成语故事不能给人启发", "理解具体原因仍需要证据"]]], "order": false}, {"section": "read", "title": "", "body": "社区准备在小公园添一处休息区。负责设计的小杜把长椅摆在入口旁，以为那里最方便。开放后，附近上班的人很满意，因为他们午休时只想坐几分钟。可是，一些常带孩子来的家长宁愿站在游乐区边上，也不去坐那些长椅。有人误以为他们不喜欢长椅的样式。小杜分别问了几位家长，才知道他们需要能一边坐着休息，一边看见正在玩的孩子。\n\n随后，社区把其中一部分长椅移到游乐区旁边，同时保留了入口处的几张。一个月后，两个地方都有不少人使用。小杜说，以前他总问居民“喜不喜欢这个方案”，后来才学会问“你通常什么时候来，又会在这里做什么”。同一个答案背后，可能藏着不同的生活需要。", "qs": [[68, "家长为什么不常坐入口处的长椅？", ["距离家太远", "长椅的颜色太深", "坐在那里不便照看孩子", "入口处禁止停留"]], [69, "社区后来怎样处理长椅？", ["全部移到游乐区旁边", "取消了入口处的休息区", "入口处和游乐区旁都安排了座位", "全部换成新的"]], [70, "小杜从这次经历学到了什么？", ["应让上班的人决定方案", "要了解居民实际使用的情境", "意见越少越好处理", "长椅应该统一摆在入口附近"]]], "order": false}], key={"1": "B", "2": "A", "3": "A", "4": "C", "5": "D", "6": "A", "7": "B", "8": "D", "9": "B", "10": "C", "11": "B", "12": "D", "13": "C", "14": "C", "15": "C", "16": "A", "17": "C", "18": "A", "19": "B", "20": "A", "21": "C", "22": "A", "23": "C", "24": "C", "25": "D", "26": "A", "27": "D", "28": "A", "29": "A", "30": "C", "31": "B", "32": "B", "33": "C", "34": "D", "35": "A", "36": "B", "37": "B", "38": "A", "39": "A", "40": "D", "41": "B", "42": "C", "43": "D", "44": "C", "45": "D", "46": "B", "47": "C", "48": "A", "49": "D", "50": "E", "51": "B", "52": "D", "53": "A", "54": "E", "55": "C", "56": "A", "57": "D", "58": "B", "59": "C", "60": "C", "61": "A", "62": "A", "63": "A", "64": "C", "65": "D", "66": "A", "67": "D", "68": "C", "69": "C", "70": "B"};
+const $=id=>document.getElementById(id);
+const letters='ABCDE';
+const responses={};
+const listening=groups.filter(g=>g.section==='listen');
+let submitted=false, start=0, groupIndex=0, queue=[], speechToken=0, active=false, paused=false, waitTimer=0, waitUntil=0, remainingWait=0;
+const synth=window.speechSynthesis;
+function element(tag,content,cls){const e=document.createElement(tag);if(content)e.textContent=content;if(cls)e.className=cls;return e;}
+function chinese(e){e.lang='zh-CN';return e;}
+function show(tab){
+ for(const id of ['listen','read']){
+  $(id).hidden=id!==tab;
+  $('show-'+id).setAttribute('aria-selected',String(id===tab));
+ }
+ window.scrollTo(0,0);
+}
+$('show-listen').onclick=()=>show('listen');
+$('show-read').onclick=()=>show('read');
+function begin(){if(!start)start=Date.now();}
+function progress(){$('progress').textContent=Object.keys(responses).length+' / 70';}
+function setAnswer(n,v){begin();if(v)responses[n]=v;else delete responses[n];progress();}
+const sections={
+  listen1:['第一部分  第1—19题','请听对话和问题，选择正确答案。'],
+  listen2:['第二部分  第20—35题','请听短文和问题，选择正确答案。'],
+  fill:['第一部分  第36—45题','请选择最合适的选项填空。'],
+  order:['第二部分  第46—55题','请将每组五个段落排成一篇完整的短文，每个选项用一次。'],
+  read:['第三部分  第56—70题','请阅读短文，选择正确答案。']
+};
+let previous='';
+for(const g of groups){
+ const first=g.qs[0][0],last=g.qs.at(-1)[0];
+ const section=g.section==='listen'?(first<20?'listen1':'listen2'):g.section;
+ const parent=$(g.section==='listen'?'listen-content':'read-content');
+ if(section!==previous){
+  parent.append(chinese(element('h3',sections[section][0])),chinese(element('p',sections[section][1])));
+  previous=section;
+ }
+ const box=chinese(element('article','','group'));box.id='group-'+first;
+ if(last!==first)box.append(element('h3',first+'—'+last+'题'));
+ if(g.section!=='listen'){
+  const passage=g.order?g.body.map((p,i)=>letters[i]+'  '+p).join('\n\n'):g.body;
+  box.append(element('div',passage,'passage'));
+ }
+ if(g.order){
+  const row=element('div','','orderbox');
+  for(const [n] of g.qs){
+   const label=element('label',n+'．');const select=element('select');
+   select.id='q'+n;select.setAttribute('aria-label','第'+n+'题');
+   for(const v of ['','A','B','C','D','E']){const opt=element('option',v||'—');opt.value=v;select.append(opt);}
+   select.onchange=()=>setAnswer(n,select.value);
+   label.append(select);row.append(label);
+  }
+  box.append(row);
+ }else{
+  for(const [n,prompt,opts] of g.qs){
+   const field=element('fieldset');field.id='q'+n;
+   field.append(element('legend',n+'．'+(g.section==='listen'?'':prompt)));
+   const choices=element('div','','choices');
+   opts.forEach((option,i)=>{
+    const label=element('label','','option');const input=element('input');
+    input.type='radio';input.name='q'+n;input.value=letters[i];
+    input.onchange=()=>setAnswer(n,input.value);
+    label.append(input,element('span',letters[i]+'  '+option));choices.append(label);
+   });
+   field.append(choices);box.append(field);
+  }
+ }
+ parent.append(box);
+}
+function voice(){const voices=synth?.getVoices()||[];return voices.find(v=>/^zh[-_]CN$/i.test(v.lang))||voices.find(v=>/^cmn/i.test(v.lang))||voices.find(v=>/^zh[-_]SG$/i.test(v.lang));}
+function status(msg){$('audio-status').textContent=msg;}
+function controls(){
+ $('play').disabled=active||submitted||groupIndex>=listening.length;
+ $('pause').disabled=!active||submitted;
+ $('pause').textContent=paused?'Tiếp tục':'Tạm dừng';
+ $('test').disabled=active||submitted;
+}
+function stop(){speechToken++;active=false;paused=false;clearTimeout(waitTimer);remainingWait=0;waitUntil=0;synth?.cancel();document.querySelector('.active')?.classList.remove('active');controls();}
+function utter(text,done){
+ const token=speechToken;
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='zh-CN';utterance.voice=voice();utterance.rate=.9;
+ utterance.pitch=text.startsWith('男：')?.82:text.startsWith('女：')?1.15:1;
+ utterance.text=text.replace(/^[男女]：/,'');
+ utterance.onend=()=>{if(token===speechToken)done();};
+ utterance.onerror=()=>{if(token!==speechToken)return;if(active){groupIndex=Math.max(0,groupIndex-1);queue=[];}stop();status('Thiết bị không phát được giọng tiếng Trung. Hãy thử giọng lại sau khi kiểm tra cài đặt và kết nối.');};
+ synth.speak(utterance);
+}
+$('test').onclick=()=>{
+ if(!voice()){status('Chưa tìm thấy giọng tiếng Trung phổ thông trên thiết bị.');return;}
+ speechToken++;synth.cancel();
+ status('Đang thử giọng tiếng Trung…');utter('你好，欢迎参加汉语水平考试。请认真听。',()=>status('Đã phát xong đoạn thử.'));
+};
+function schedule(ms){waitUntil=Date.now()+ms;waitTimer=setTimeout(()=>{waitUntil=0;next();},ms);}
+function next(){
+ if(!active||paused)return;
+ if(queue.length){
+  const item=queue.shift();
+  if(typeof item==='number')schedule(item);else utter(item,next);
+  return;
+ }
+ if(groupIndex>=listening.length){stop();status('Đã phát hết 35 câu nghe.');return;}
+ const g=listening[groupIndex++];
+ const first=g.qs[0][0],last=g.qs.at(-1)[0];
+ document.querySelector('.active')?.classList.remove('active');
+ $('group-'+first).classList.add('active');
+ if(!$('listen').hidden)$('group-'+first).scrollIntoView({block:'start',behavior:'smooth'});
+ status('Đang phát câu '+first+(first===last?'':'–'+last)+' / 35');
+ queue=[first===last?'第'+first+'题。':'第'+first+'到'+last+'题。',...g.body];
+ for(const [n,q] of g.qs)queue.push((first===last?'':'第'+n+'题，')+q,11000);
+ next();
+}
+$('play').onclick=()=>{
+ if(!voice()){status('Chưa tìm thấy giọng tiếng Trung phổ thông. Hãy cài giọng zh-CN rồi thử lại.');return;}
+ speechToken++;synth.cancel();begin();active=true;
+ controls();next();
+};
+$('pause').onclick=()=>{
+ paused=!paused;
+ if(paused){
+  if(waitUntil){remainingWait=Math.max(0,waitUntil-Date.now());clearTimeout(waitTimer);waitUntil=0;}
+  synth.pause();status('Đã tạm dừng bài nghe.');
+ }else{
+  synth.resume();status('Đang phát nhóm câu '+listening[groupIndex-1].qs[0][0]+' / 35');
+  if(remainingWait){schedule(remainingWait);remainingWait=0;}
+ }
+ controls();
+};
+let timer=setInterval(()=>{
+ if(!start||submitted)return;
+ const elapsed=Math.floor((Date.now()-start)/1000);
+ $('clock').textContent=[Math.floor(elapsed/60),elapsed%60].map(n=>String(n).padStart(2,'0')).join(':');
+},250);
+$('submit').onclick=()=>{
+ if(submitted)return;
+ const blank=70-Object.keys(responses).length;
+ if(!confirm(blank?'Còn '+blank+' câu chưa trả lời. Cô muốn nộp bài?':'Xác nhận nộp bài và chấm điểm?'))return;
+ submitted=true;stop();clearInterval(timer);$('submit').disabled=true;
+ $('student').readOnly=true;
+ status('Bài đã nộp.');
+ let listenScore=0,readScore=0;
+ for(const g of groups){
+  const orderAnswers=[];
+  for(const [n] of g.qs){
+   const answer=key[n],right=responses[n]===answer;
+   if(right){if(n<=35)listenScore++;else readScore++;}
+   const dest=$('q'+n);
+   if(g.order){
+    dest.disabled=true;dest.classList.add(right?'correct':'wrong');
+    orderAnswers.push(n+': '+answer);
+   }else{
+    for(const input of dest.querySelectorAll('input')){
+     input.disabled=true;
+     if(input.value===answer)input.parentNode.classList.add('correct');
+     else if(input.checked)input.parentNode.classList.add('wrong');
+    }
+    dest.append(element('p',(right?'Đúng':' '+(responses[n]?'Sai':'Bỏ trống'))+' · Đáp án '+answer,'answer'));
+   }
+  }
+  if(g.order)$('group-'+g.qs[0][0]).append(element('p','Đáp án: '+orderAnswers.join(' · '),'answer'));
+ }
+ const score=((listenScore+readScore)*100/70).toLocaleString('vi-VN',{maximumFractionDigits:1});
+ const name=$('student').value.trim();
+ $('result').append(element('h2',(name?name+' · ':'')+score+'/100 điểm'),element('p','Nghe '+listenScore+'/35 · Đọc '+readScore+'/35 · Bỏ trống '+blank+' câu'),element('p','Thời gian làm bài '+$('clock').textContent));
+ $('result').hidden=false;window.scrollTo(0,0);$('result').focus();
+};
+$('reset').onclick=()=>{if(confirm('Bắt đầu bài mới và xóa câu trả lời hiện tại?')){stop();location.reload();}};
+$('print').onclick=()=>window.print();
+window.addEventListener('pagehide',()=>synth?.cancel());
+</script>
+</body>
+</html>
